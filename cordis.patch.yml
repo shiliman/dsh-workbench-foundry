@@ -1,0 +1,8 @@
+# dsh-workbench-foundry：工作台工坊。
+# 右侧栏面板由 client.js 注册；Host 侧只提供蓝图草稿、生成与成品静态访问（index.js）。
+- insert:
+    - id: dsh-workbench-foundry
+      name: dsh-workbench-foundry
+      # 可选：config.outRoot 指向你想放生成物的目录（绝对路径）。
+      # 不写时默认 <DSH_HOME>/workbench-foundry/workbenches，DSH_HOME 未设置时为 ~/.dsh。
+      config: {}

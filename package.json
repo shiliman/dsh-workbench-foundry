@@ -1,0 +1,59 @@
+{
+  "name": "dsh-workbench-foundry",
+  "version": "0.2.0",
+  "private": true,
+  "description": "工作台工坊：在 DSH 右侧栏选配模块、配色与 AI 助手，实时预览并一键生成可独立运行的工作台骨架。",
+  "author": "shiliman",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shiliman/dsh-workbench-foundry.git"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "workbench",
+    "ai-tools"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "package.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/catalog.mjs && node --check lib/build.js && node --check lib/templates/app.js",
+    "test": "node --test test/build.test.mjs test/host.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.4",
+    "node": ">=22"
+  }
+}
